@@ -58,7 +58,7 @@
     return {
       v: 1, stamp: Date.now(), locked: {}, autoSel: { station: false }, mobEdit: { people: {}, equip: {} },
       values: { reportType: '', ref: '', station: '', center: '', writer: '', manager: '', title: '', date: '', place: '', target: '', targetNote: '', structure: '', structKind: '', structFloors: '', areaTotal: '', areaFloor: '', cause: '', content: '', propMovable: '', propImmovable: '', propMovableNote: '', propImmovableNote: '', etcNote: '' },
-      floors: {}, floorRange: { below: D.FLOORS.belowMin, above: D.FLOORS.aboveMin }, mapAuto: true,
+      floors: {}, floorRange: { below: D.FLOORS.belowMin, above: D.FLOORS.aboveMin }, mapAuto: false,
       casualties: [], insurance: [], maskNames: false, people: {}, equip: {},
       log: { fileName: '', baseMs: 0, receiveTime: '', receiveMs: 0, count: 0, auto: blankAuto() },
       lines: [], images: { map: [], building: [], photos: [] },
@@ -113,7 +113,9 @@
       if (mb) b.floorRange.below = Math.max(b.floorRange.below, +mb[1]);
       if (ma) b.floorRange.above = Math.max(b.floorRange.above, +ma[1]);
     });
-    b.mapAuto = o.mapAuto !== false;
+    /* 외부 주소 조회는 현재 작업에서 사용자가 직접 켠 경우에만 허용한다.
+       이전 버전의 기본값 true나 저장·백업·차수 복원으로 자동 조회가 다시 켜지지 않도록 한다. */
+    b.mapAuto = false;
     b.maskNames = !!o.maskNames;
     ['people', 'equip'].forEach((g) => { const list = g === 'people' ? D.PEOPLE : D.EQUIP; if (o[g] && typeof o[g] === 'object') list.forEach((k) => { b[g][k] = str(o[g][k], 8); }); });
     if (o.log && typeof o.log === 'object') b.log = { fileName: str(o.log.fileName, 200), baseMs: fin(o.log.baseMs), receiveTime: str(o.log.receiveTime, 10), receiveMs: fin(o.log.receiveMs), count: fin(o.log.count), auto: normAuto(o.log.auto) };
