@@ -100,7 +100,7 @@
     const logIn = h('input', { type: 'file', accept: '.xlsx,.xls,.csv', class: 'sr-only', id: 'f-logfile', onchange: (e) => { const f = e.target.files[0]; e.target.value = ''; if (f && App.Actions) App.Actions.upload(f); } });
     bar.append(
       h('div', { class: 'upload-menu' },
-        h('label', { class: 'btn btn-upload file-btn', title: '시스템에서 내려받은 관제일지(엑셀)를 올립니다. 파일은 이 PC 안에서만 처리되며 외부로 전송되지 않습니다.' }, '관제일지 엑셀 올리기', logIn),
+        h('label', { class: 'btn btn-upload file-btn', title: '시스템에서 내려받은 관제일지(엑셀)를 올립니다. 파일은 이 PC 안에서만 처리됩니다. 지도 자동 조회를 직접 켠 경우에만 사고 주소가 외부 지도 서버로 전송될 수 있습니다.' }, '관제일지 엑셀 올리기', logIn),
         h('p', { class: 'file-status', id: 'log-status', role: 'status', 'aria-live': 'polite' })),
       sel,
       h('button', { type: 'button', class: 'btn', onclick: saveRev, text: '차수 저장' }),
