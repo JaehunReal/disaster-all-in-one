@@ -178,8 +178,8 @@
     const link = (label, base) => { const a = h('a', { class: 'btn', target: '_blank', rel: 'noopener noreferrer', href: base, text: label }); a.addEventListener('click', () => { a.href = base + encodeURIComponent(addr()); }); return a; };
     return h('div', { class: 'map-tools' },
       h('div', { class: 'toolbar' }, btn,
-        h('label', { class: 'check' }, chk, ' 관제일지를 올릴 때 지도 자동 가져오기')),
-      h('p', { class: 'hint', text: '"나. 장소" 주소로 위치도(주변 지도)와 확대지도를 비어 있는 칸에 넣습니다. 인터넷이 필요하며, 이때 주소 문구가 OpenStreetMap 서버로 전송됩니다(끄려면 위 체크를 해제하고 버튼도 누르지 마세요). 건물 사진(전경)은 자동으로 받을 수 없어 확대지도가 들어가며, 실제 사진은 올리거나 붙여넣어 바꾸세요.' }),
+        h('label', { class: 'check' }, chk, ' 관제일지를 올릴 때 지도 자동 가져오기 (외부 주소 조회)')),
+      h('p', { class: 'hint', text: '기본값은 해제입니다. 새 보고서·새로고침·저장/백업/차수 불러오기 시 자동 조회는 다시 해제됩니다. 위 체크를 직접 켜거나 주소로 지도 가져오기 버튼을 누르면 사고 주소가 OpenStreetMap 서버로 전송되며, 카카오맵·네이버지도 링크도 외부 주소 검색을 실행합니다. 대외유출주의 또는 개인정보가 포함된 자료는 외부 조회를 하지 말고 승인된 이미지를 올리거나 붙여넣으세요. 건물 전경 대신 확대지도가 생성됩니다.' }),
       h('div', { class: 'toolbar' },
         h('strong', { text: '자동이 안 될 때(가장 쉬운 방법):' }),
         link('카카오맵 열기', 'https://map.kakao.com/?q='), link('네이버지도 열기', 'https://map.naver.com/p/search/'),
